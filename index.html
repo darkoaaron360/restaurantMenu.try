@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darko & Aaron's — Fine Dining</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;1,300;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ─── LOADER ─────────────────────────────────────── -->
+  <div id="loader" class="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">D&amp;A</div>
+      <div class="loader-bar"><div class="loader-fill"></div></div>
+    </div>
+  </div>
+
+  <!-- ─── AMBIENT BACKGROUND ───────────────────────── -->
+  <div class="ambient-bg">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- ─── HEADER ────────────────────────────────────── -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="brand-monogram">D&amp;A</span>
+        <div class="brand-text">
+          <span class="brand-name">Darko &amp; Aaron's</span>
+          <span class="brand-tagline">Est. 2026 · Fine Dining</span>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#about" class="nav-link">About</a>
+        <span class="nav-divider">|</span>
+        <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ─── HERO ──────────────────────────────────────── -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <p class="hero-eyebrow reveal-text">Crafted with intention</p>
+      <h1 class="hero-title">
+        <span class="hero-title-line">Where every dish</span>
+        <em class="hero-title-accent">tells a story</em>
+      </h1>
+      <p class="hero-sub">A curated dining experience built around season, fire, and memory.</p>
+      <a href="#menu" class="hero-cta">
+        <span>Explore the menu</span>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ─── WEATHER BANNER ───────────────────────────── -->
+  <div class="weather-banner" id="weatherBanner" aria-live="polite">
+    <div class="weather-banner-inner">
+      <div class="weather-icon-wrap" id="weatherIconWrap">
+        <span id="weatherIcon">🌤</span>
+      </div>
+      <div class="weather-text">
+        <p class="weather-label">Chef's Weather Recommendation</p>
+        <p class="weather-message" id="weatherMessage">Loading today's recommendation…</p>
+      </div>
+      <div class="weather-temp" id="weatherTemp">—</div>
+    </div>
+    <div class="weather-shimmer"></div>
+  </div>
+
+  <!-- ─── MENU SECTION ──────────────────────────────── -->
+  <main class="menu-section" id="menu">
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar" id="filterBar">
+      <div class="filter-bar-inner">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="starters">Starters</button>
+        <button class="filter-btn" data-filter="mains">Mains</button>
+        <button class="filter-btn" data-filter="desserts">Desserts</button>
+        <button class="filter-btn" data-filter="drinks">Drinks</button>
+      </div>
+    </div>
+
+    <!-- SEARCH -->
+    <div class="search-wrap">
+      <div class="search-inner">
+        <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" class="search-input" id="searchInput" placeholder="Search dishes…" autocomplete="off" />
+        <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+      </div>
+    </div>
+
+    <!-- RESULTS COUNT -->
+    <p class="results-count" id="resultsCount"></p>
+
+    <!-- MENU GRID -->
+    <div class="menu-grid" id="menuGrid"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState" hidden>
+      <p class="empty-icon">🍽</p>
+      <p class="empty-title">Nothing found</p>
+      <p class="empty-sub">Try a different category or search term.</p>
+    </div>
+
+  </main>
+
+  <!-- ─── ABOUT STRIP ───────────────────────────────── -->
+  <section class="about-strip" id="about">
+    <div class="about-inner reveal-up">
+      <div class="about-stat">
+        <span class="stat-num">12</span>
+        <span class="stat-label">Seasonal Menus</span>
+      </div>
+      <div class="about-divider"></div>
+      <div class="about-stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">Michelin Stars</span>
+      </div>
+      <div class="about-divider"></div>
+      <div class="about-stat">
+        <span class="stat-num">60+</span>
+        <span class="stat-label">Ingredients Daily</span>
+      </div>
+      <div class="about-divider"></div>
+      <div class="about-stat">
+        <span class="stat-num">6</span>
+        <span class="stat-label">Years of Stories</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ────────────────────────────────────── -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Darko &amp; Aaron's</div>
+      <p class="footer-address">Labone, Junction · Open Wed–Sun, 6 PM–11 PM</p>
+      <p class="footer-copy">© 2026 Darko &amp; Aaron's.</p>
+    </div>
+  </footer>
+
+  <!-- ─── CART DRAWER ───────────────────────────────── -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" role="dialog" aria-label="Your order">
+    <div class="cart-header">
+      <h2 class="cart-title">Your Order</h2>
+      <button class="cart-close" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-footer" id="cartFooter" hidden>
+      <div class="cart-total-row">
+        <span>Subtotal</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="checkout-btn">Reserve &amp; Pay</button>
+    </div>
+    <div class="cart-empty" id="cartEmpty">
+      <p>Your order is empty.</p>
+      <p class="cart-empty-sub">Add something delicious.</p>
+    </div>
+  </aside>
+
+  <!-- ─── ITEM DETAIL MODAL ─────────────────────────── -->
+  <div class="modal-overlay" id="modalOverlay"></div>
+  <div class="item-modal" id="itemModal" role="dialog" aria-label="Item detail">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+    <div class="modal-img-wrap">
+      <img class="modal-img" id="modalImg" src="" alt="" loading="lazy" />
+      <div class="modal-img-overlay"></div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-tags" id="modalTags"></div>
+      <h2 class="modal-title" id="modalTitle"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-footer">
+        <span class="modal-price" id="modalPrice"></span>
+        <button class="modal-add-btn" id="modalAddBtn">Add to Order</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
